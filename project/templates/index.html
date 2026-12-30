@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Placement Management System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <a href="/" class="brand">
+            SmartPlacements
+        </a>
+
+        <div class="nav-links">
+            <a href="/login">Student Login</a>
+            <a href="/register" class="btn btn-primary">
+                Get Started
+            </a>
+        </div>
+
+    </nav>
+
+    <main class="container">
+
+        <section style="
+            max-width: 850px;
+            margin: 90px auto 70px;
+            text-align: center;
+        ">
+
+            <p style="
+                color: var(--primary);
+                font-weight: 700;
+                letter-spacing: 1px;
+            ">
+                SMART PLACEMENT MANAGEMENT SYSTEM
+            </p>
+
+            <h1 style="
+                font-size: clamp(32px, 5vw, 48px);
+                line-height: 1.2;
+                margin: 18px 0;
+            ">
+                Find Opportunities That Match Your Skills
+            </h1>
+
+            <p style="
+                color: var(--muted);
+                font-size: 16px;
+                max-width: 650px;
+                margin: 0 auto 30px;
+            ">
+                Explore placement opportunities, understand job
+                requirements, identify missing skills and discover
+                career paths that match your interests.
+            </p>
+
+            <a href="/register" class="btn btn-primary">
+                Create Student Account
+            </a>
+
+            <a href="/login" class="btn btn-outline"
+               style="margin-left: 10px;">
+                Student Login
+            </a>
+
+        </section>
+
+        <section class="profile-grid">
+
+            <div class="card">
+                <h3>Skill-Based Matching</h3>
+                <p style="color: var(--muted);">
+                    Compare your skills with job requirements
+                    and understand your match.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Career Preferences</h3>
+                <p style="color: var(--muted);">
+                    Select your interested roles and explore
+                    relevant opportunities.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>Placement Tracking</h3>
+                <p style="color: var(--muted);">
+                    View job opportunities and keep track
+                    of your applications.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        Smart Placement Management System
+    </footer>
+
+</body>
+</html>

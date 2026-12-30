@@ -1,0 +1,611 @@
+
+<article
+    class="job-card professional-job-card"
+    data-search="{{ (job.job_title ~ ' ' ~ (job.company_name or '') ~ ' ' ~ (job.location_display or job.location or ''))|lower }}"
+>
+
+    <style>
+        .professional-job-card {
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #dfe6df;
+            border-radius: 5px;
+            color: #344238;
+        }
+
+        .job-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .job-title-area h3 {
+            margin: 0 0 7px;
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .company-name {
+            margin: 0;
+            color: #78847b;
+            font-size: 12px;
+        }
+
+        .job-status {
+            flex-shrink: 0;
+            padding: 6px 10px;
+            border-radius: 3px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status-eligible {
+            background: #e8f3eb;
+            color: #28633e;
+        }
+
+        .status-partial {
+            background: #edf2e8;
+            color: #65783b;
+        }
+
+        .status-review {
+            background: #fff4df;
+            color: #94651e;
+        }
+
+        .status-not-eligible {
+            background: #fbeaea;
+            color: #a23c3c;
+        }
+
+        .status-other {
+            background: #edf0ee;
+            color: #59675e;
+        }
+
+        .job-information-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .job-information-item {
+            padding: 13px;
+            background: #f8faf7;
+            border: 1px solid #e7ece6;
+            min-width: 0;
+        }
+
+        .information-label {
+            display: block;
+            margin-bottom: 7px;
+            color: #849087;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .job-information-item strong {
+            display: block;
+            color: #344238;
+            font-size: 12px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .compatibility-section {
+            padding: 16px;
+            margin-bottom: 18px;
+            background: #f8faf7;
+            border: 1px solid #e4ebe3;
+        }
+
+        .compatibility-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .compatibility-heading h4,
+        .job-skill-section h4,
+        .verification-section h4 {
+            margin: 0 0 6px;
+            font-size: 13px;
+        }
+
+        .compatibility-heading p {
+            margin: 0;
+            color: #7b867e;
+            font-size: 11px;
+        }
+
+        .compatibility-percentage {
+            color: #315b48;
+            font-size: 19px;
+            white-space: nowrap;
+        }
+
+        .compatibility-track {
+            height: 8px;
+            margin-top: 14px;
+            overflow: hidden;
+            background: #e3e9e2;
+            border-radius: 10px;
+        }
+
+        .compatibility-fill {
+            height: 100%;
+            background: #47765d;
+            border-radius: 10px;
+        }
+
+        .compatibility-explanation {
+            margin: 12px 0 0;
+            color: #657269;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .job-skill-section {
+            margin: 17px 0;
+        }
+
+        .job-skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-top: 10px;
+        }
+
+        .job-skill-tag {
+            padding: 6px 9px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+
+        .matched-tag {
+            background: #eaf3ec;
+            border: 1px solid #d6e7d9;
+            color: #316342;
+        }
+
+        .missing-tag {
+            background: #fff5e6;
+            border: 1px solid #f0e2c8;
+            color: #8c672d;
+        }
+
+        .verification-section {
+            padding-top: 17px;
+            margin-top: 18px;
+            border-top: 1px solid #e6ebe5;
+        }
+
+        .verification-list {
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+            margin-top: 13px;
+        }
+
+        .verification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .verification-badge {
+            font-size: 11px;
+            font-weight: 650;
+            text-align: right;
+        }
+
+        .verified {
+            color: #34734a;
+        }
+
+        .unverified {
+            color: #9a742e;
+        }
+
+        .rejected {
+            color: #ae4141;
+        }
+
+        .review-explanation,
+        .eligible-explanation,
+        .partial-explanation,
+        .not-eligible-explanation {
+            padding: 13px;
+            margin-top: 17px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .review-explanation {
+            background: #fff8e9;
+            border: 1px solid #f0e4c9;
+        }
+
+        .eligible-explanation {
+            background: #edf6ef;
+            border: 1px solid #d8e9dc;
+        }
+
+        .partial-explanation {
+            background: #f5f5e9;
+            border: 1px solid #e8e6ce;
+        }
+
+        .not-eligible-explanation {
+            background: #fbefef;
+            border: 1px solid #f0dada;
+        }
+
+        .review-explanation p {
+            margin: 5px 0 0;
+        }
+
+        .job-card-footer {
+            padding-top: 17px;
+            margin-top: 18px;
+            border-top: 1px solid #e5eae4;
+        }
+
+        .professional-apply-button {
+            display: inline-block;
+            padding: 10px 15px;
+            background: #315b48;
+            color: #fff;
+            text-decoration: none;
+            border-radius: 3px;
+            font-size: 11px;
+            font-weight: 650;
+        }
+
+        .professional-apply-button:hover {
+            background: #254a38;
+        }
+
+        .no-application-link {
+            color: #8a938c;
+            font-size: 11px;
+        }
+
+        @media (max-width: 650px) {
+            .job-information-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .job-card-header {
+                flex-direction: column;
+            }
+
+            .verification-item {
+                align-items: flex-start;
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .verification-badge {
+                text-align: left;
+            }
+        }
+    </style>
+
+
+    <div class="job-card-header">
+
+        <div class="job-title-area">
+            <h3>{{ job.job_title }}</h3>
+
+            <p class="company-name">
+                {{ job.company_name or "Company not available" }}
+            </p>
+        </div>
+
+        <span class="job-status
+            {% if job.status == 'Eligible' %}status-eligible
+            {% elif job.status == 'Partial Match' %}status-partial
+            {% elif job.status == 'Review Required' %}status-review
+            {% elif job.status == 'Not Eligible' %}status-not-eligible
+            {% else %}status-other{% endif %}">
+            {{ job.status }}
+        </span>
+
+    </div>
+
+
+    <div class="job-information-grid">
+
+        <div class="job-information-item">
+            <span class="information-label">JOB LOCATION</span>
+            <strong>{{ job.location_display or job.location or "Not specified by employer" }}</strong>
+        </div>
+
+        <div class="job-information-item">
+            <span class="information-label">JOB ROLE</span>
+            <strong>
+                {{ job.job_role or "Classification unavailable" }}
+            </strong>
+        </div>
+
+        <div class="job-information-item">
+            <span class="information-label">MINIMUM CGPA</span>
+            <strong>
+                {% if job.minimum_cgpa is not none %}
+                    {{ job.minimum_cgpa }}
+                {% else %}
+                    Not specified by employer
+                {% endif %}
+            </strong>
+        </div>
+
+    </div>
+
+
+    <!-- SKILL COMPATIBILITY -->
+
+    <div class="compatibility-section">
+
+        <div class="compatibility-heading">
+
+            <div>
+                <h4>Skill Match Analysis</h4>
+                <p>
+                    Comparison between your saved skills and job requirements.
+                </p>
+            </div>
+
+            <strong class="compatibility-percentage">
+
+                {% if job.skill_match_percentage is defined
+                      and job.skill_match_percentage is not none %}
+
+                    {{ "%.1f"|format(job.skill_match_percentage|float) }}%
+
+                {% else %}
+
+                    N/A
+
+                {% endif %}
+
+            </strong>
+
+        </div>
+
+
+        {% if job.skill_match_percentage is defined
+              and job.skill_match_percentage is not none %}
+
+            <div class="compatibility-track">
+                <div
+                    class="compatibility-fill"
+                    style="width: {{ [[job.skill_match_percentage|float, 0]|max, 100]|min }}%;">
+                </div>
+            </div>
+
+            {% if job.skill_match_percentage|float == 100 %}
+                <p class="compatibility-explanation">
+                    All identified required skills match your saved skills.
+                    This is a skill comparison only; check role and academic
+                    eligibility separately.
+                </p>
+
+            {% elif job.skill_match_percentage|float == 0 %}
+                <p class="compatibility-explanation">
+                    None of the identified required skills match your saved
+                    skills. Review the missing skills below.
+                </p>
+
+            {% else %}
+                <p class="compatibility-explanation">
+                    You match some of the identified required skills.
+                    Review the missing skills below to improve your profile.
+                </p>
+            {% endif %}
+
+        {% else %}
+
+            <p class="compatibility-explanation">
+                N/A means the system could not identify sufficient job skill
+                requirements to calculate a reliable percentage. It does not
+                mean your skill match is zero.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- MATCHED SKILLS -->
+
+    {% if job.matched_skills %}
+
+        <div class="job-skill-section">
+
+            <h4>Your Matching Skills</h4>
+
+            <div class="job-skill-tags">
+                {% for skill in job.matched_skills %}
+                    <span class="job-skill-tag matched-tag">
+                        ✓ {{ skill }}
+                    </span>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- MISSING SKILLS -->
+
+    {% if job.missing_skills %}
+
+        <div class="job-skill-section">
+
+            <h4>Skills You Can Improve</h4>
+
+            <div class="job-skill-tags">
+                {% for skill in job.missing_skills %}
+                    <span class="job-skill-tag missing-tag">
+                        + {{ skill }}
+                    </span>
+                {% endfor %}
+            </div>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- ELIGIBILITY VERIFICATION -->
+
+    <div class="verification-section">
+
+        <h4>Eligibility Verification</h4>
+
+        <div class="verification-list">
+
+            <div class="verification-item">
+
+                <span>Role Compatibility</span>
+
+                {% if job.role_match %}
+                    <span class="verification-badge verified">
+                        ✓ {{ job.role_match_type or "Role matched" }}
+                    </span>
+
+                {% elif job.job_role %}
+                    <span class="verification-badge unverified">
+                        ! Role mismatch
+                    </span>
+
+                {% else %}
+                    <span class="verification-badge unverified">
+                        ! Role classification unavailable
+                    </span>
+                {% endif %}
+
+            </div>
+
+
+            <div class="verification-item">
+
+                <span>Academic Eligibility</span>
+
+                {% if job.cgpa_eligible == true %}
+                    <span class="verification-badge verified">
+                        ✓ CGPA requirement satisfied
+                    </span>
+
+                {% elif job.cgpa_eligible == false %}
+                    <span class="verification-badge rejected">
+                        ✕ Minimum CGPA requirement not met
+                    </span>
+
+                {% else %}
+                    <span class="verification-badge unverified">
+                        ! Employer CGPA requirement not specified
+                    </span>
+                {% endif %}
+
+            </div>
+
+
+            <div class="verification-item">
+
+                <span>Skill Requirements</span>
+
+                {% if job.skill_match_percentage is defined
+                      and job.skill_match_percentage is not none %}
+
+                    <span class="verification-badge verified">
+                        ✓ Skill comparison completed
+                    </span>
+
+                {% else %}
+
+                    <span class="verification-badge unverified">
+                        ! Requirements unavailable
+                    </span>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- STATUS EXPLANATION -->
+
+    {% if job.status == 'Review Required' %}
+
+        <div class="review-explanation">
+            <strong>Further verification required</strong>
+            <p>
+                Some eligibility details could not be confirmed using the
+                currently available job information. Check the employer's
+                official application page before applying.
+            </p>
+        </div>
+
+    {% elif job.status == 'Eligible' %}
+
+        <div class="eligible-explanation">
+            Your available profile information satisfies the eligibility
+            conditions identified by the system. Always verify the employer's
+            final requirements before applying.
+        </div>
+
+    {% elif job.status == 'Partial Match' %}
+
+        <div class="partial-explanation">
+            You match some of the identified job requirements.
+            Review the missing skills and consider improving them.
+        </div>
+
+    {% elif job.status == 'Not Eligible' %}
+
+        <div class="not-eligible-explanation">
+            Your current profile does not satisfy at least one known
+            eligibility requirement for this opportunity.
+        </div>
+
+    {% endif %}
+
+
+    <!-- APPLICATION LINK -->
+
+    <div class="job-card-footer">
+
+        {% if job.apply_url %}
+
+            <a
+                href="{{ job.apply_url }}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="professional-apply-button">
+                View Job / Apply →
+            </a>
+
+        {% else %}
+
+            <span class="no-application-link">
+                Application link unavailable
+            </span>
+
+        {% endif %}
+
+    </div>
+
+</article>

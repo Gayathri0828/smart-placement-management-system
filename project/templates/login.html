@@ -1,0 +1,343 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | SmartPlacements</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: #f3f5f1;
+            color: #29352d;
+            font-family: "Segoe UI", Arial, sans-serif;
+        }
+
+        .login-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .login-header {
+            height: 72px;
+            padding: 0 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #ffffff;
+            border-bottom: 1px solid #e1e6df;
+        }
+
+        .login-brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            text-decoration: none;
+            color: #293d32;
+            font-size: 19px;
+            font-weight: 750;
+        }
+
+        .brand-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            background: #31584b;
+            color: #ffffff;
+            font-size: 13px;
+        }
+
+        .brand-name small {
+            display: block;
+            color: #849087;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 3px;
+        }
+
+        .header-link {
+            color: #52665a;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .header-link:hover {
+            color: #244438;
+            text-decoration: underline;
+        }
+
+        .login-main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 45px 18px;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+        }
+
+        .login-card {
+            background: #ffffff;
+            border: 1px solid #e0e5dd;
+            padding: 38px 40px;
+            box-shadow: 0 3px 15px rgba(32, 48, 37, 0.04);
+        }
+
+        .login-eyebrow {
+            color: #6c8173;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.4px;
+            margin-bottom: 13px;
+        }
+
+        .login-title {
+            color: #283a30;
+            font-size: 26px;
+            margin: 0 0 8px;
+            font-weight: 650;
+        }
+
+        .login-description {
+            color: #7b867e;
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 0 0 28px;
+        }
+
+        .login-error {
+            background: #f8ecea;
+            border: 1px solid #edd6d2;
+            color: #98463e;
+            padding: 12px 14px;
+            font-size: 12px;
+            margin-bottom: 20px;
+        }
+
+        .login-field {
+            margin-bottom: 19px;
+        }
+
+        .login-field label {
+            display: block;
+            color: #46534a;
+            font-size: 12px;
+            font-weight: 650;
+            margin-bottom: 8px;
+        }
+
+        .login-field input {
+            width: 100%;
+            height: 45px;
+            padding: 10px 12px;
+            border: 1px solid #dce2da;
+            border-radius: 3px;
+            background: #ffffff;
+            color: #29352d;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .login-field input:focus {
+            border-color: #527663;
+            box-shadow: 0 0 0 3px rgba(49, 88, 75, 0.08);
+        }
+
+        .login-submit {
+            width: 100%;
+            height: 45px;
+            margin-top: 5px;
+            background: #31584b;
+            color: #ffffff;
+            border: 1px solid #31584b;
+            border-radius: 3px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .login-submit:hover {
+            background: #244438;
+        }
+
+        .login-register {
+            text-align: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #e7ebe5;
+            color: #7b867e;
+            font-size: 12px;
+        }
+
+        .login-register a {
+            color: #31584b;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-register a:hover {
+            text-decoration: underline;
+        }
+
+        .login-footer {
+            text-align: center;
+            padding: 20px;
+            color: #929b93;
+            font-size: 11px;
+        }
+
+        @media (max-width: 500px) {
+            .login-header {
+                padding: 0 18px;
+            }
+
+            .login-card {
+                padding: 28px 22px;
+            }
+
+            .login-main {
+                padding: 25px 14px;
+            }
+
+            .login-title {
+                font-size: 23px;
+            }
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="login-page">
+
+    <header class="login-header">
+
+        <a href="{{ url_for('login') }}" class="login-brand">
+
+            <span class="brand-icon">SP</span>
+
+            <span class="brand-name">
+                SmartPlacements
+                <small>STUDENT PLACEMENT PORTAL</small>
+            </span>
+
+        </a>
+
+        <a href="{{ url_for('register') }}" class="header-link">
+            New student? Register →
+        </a>
+
+    </header>
+
+
+    <main class="login-main">
+
+        <div class="login-container">
+
+            <section class="login-card">
+
+                <div class="login-eyebrow">
+                    STUDENT ACCOUNT
+                </div>
+
+                <h1 class="login-title">
+                    Welcome back
+                </h1>
+
+                <p class="login-description">
+                    Sign in to access your placement dashboard
+                    and explore career opportunities.
+                </p>
+
+
+                {% if error %}
+                    <div class="login-error">
+                        {{ error }}
+                    </div>
+                {% endif %}
+
+
+                <form action="{{ url_for('login') }}" method="POST">
+
+                    <div class="login-field">
+
+                        <label for="student-id">
+                            Student ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="student-id"
+                            name="id"
+                            placeholder="Enter your student ID"
+                            autocomplete="username"
+                            required
+                        >
+
+                    </div>
+
+
+                    <div class="login-field">
+
+                        <label for="student-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="student-email"
+                            name="email"
+                            placeholder="Enter your registered email"
+                            autocomplete="email"
+                            required
+                        >
+
+                    </div>
+
+
+                    <button type="submit" class="login-submit">
+                        Sign In →
+                    </button>
+
+                </form>
+
+
+                <div class="login-register">
+                    Don't have an account?
+                    <a href="{{ url_for('register') }}">
+                        Create an account
+                    </a>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <footer class="login-footer">
+        SmartPlacements · Student Placement Management System
+    </footer>
+
+</div>
+
+</body>
+</html>

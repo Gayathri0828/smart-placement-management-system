@@ -1,0 +1,593 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Profile | SmartPlacements</title>
+
+    <style>
+        :root {
+            --primary: #315c49;
+            --primary-dark: #244535;
+            --primary-light: #e8f0e9;
+            --background: #f5f5f0;
+            --surface: #ffffff;
+            --text: #26332b;
+            --muted: #788078;
+            --border: #dfe4dc;
+            --danger: #b54747;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 17px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #59645b;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .page-container {
+            max-width: 850px;
+            margin: 38px auto;
+            padding: 0 18px;
+        }
+
+        .page-heading {
+            margin-bottom: 24px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: var(--muted);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .form-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 34px 38px;
+            box-shadow: 0 5px 20px rgba(30, 50, 35, 0.04);
+        }
+
+        .section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            padding-bottom: 12px;
+            margin-bottom: 19px;
+            border-bottom: 1px solid #edf0eb;
+        }
+
+        .section-description {
+            font-size: 13px;
+            color: var(--muted);
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 19px 22px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #37453b;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"] {
+            width: 100%;
+            padding: 11px 12px;
+            border: 1px solid var(--border);
+            border-radius: 5px;
+            font-size: 14px;
+            color: var(--text);
+            background: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 2px rgba(49, 92, 73, 0.09);
+        }
+
+        .selection-box {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 16px;
+            background: #fff;
+            max-height: 250px;
+            overflow-y: auto;
+        }
+
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 13px;
+            color: #465249;
+            cursor: pointer;
+            font-weight: 400 !important;
+            margin: 0 !important;
+            padding: 10px;
+            border: 1px solid #edf0eb;
+            border-radius: 5px;
+            min-height: 40px;
+        }
+
+        .checkbox-option input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .checkbox-option:has(input:checked) {
+            background: var(--primary-light);
+            border-color: #b7cabb;
+            color: var(--primary-dark);
+        }
+
+        .checkbox-option:hover {
+            border-color: #b7cabb;
+        }
+
+        .location-note {
+            background: #f4f7f2;
+            border: 1px solid #e1e9df;
+            border-radius: 5px;
+            padding: 13px 15px;
+            margin-bottom: 16px;
+            color: #536451;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .location-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .location-option {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px;
+            border: 1px solid #edf0eb;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 13px;
+            color: #465249;
+            font-weight: 400 !important;
+            margin: 0 !important;
+        }
+
+        .location-option input {
+            width: 15px;
+            height: 15px;
+            accent-color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .location-option:has(input:checked) {
+            background: var(--primary-light);
+            border-color: #b7cabb;
+            color: var(--primary-dark);
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 22px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .alert-error {
+            background: #fff1f0;
+            border: 1px solid #f0c9c6;
+            color: #a33b35;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 23px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            border: 1px solid var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-outline {
+            border: 1px solid var(--border);
+            background: white;
+            color: #536451;
+        }
+
+        .btn-outline:hover {
+            background: #f4f5f1;
+        }
+
+        .footer {
+            text-align: center;
+            color: #92998f;
+            font-size: 12px;
+            padding: 25px 15px;
+        }
+
+        @media (max-width: 650px) {
+            .navbar {
+                padding: 16px 18px;
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 17px;
+            }
+
+            .form-card {
+                padding: 24px 18px;
+            }
+
+            .form-grid,
+            .checkbox-grid,
+            .location-group {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="{{ url_for('dashboard') }}" class="brand">
+        SmartPlacements
+    </a>
+
+    <nav class="nav-links">
+        <a href="{{ url_for('dashboard') }}">Dashboard</a>
+        <a href="{{ url_for('profile') }}">My Profile</a>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </nav>
+</header>
+
+<main class="page-container">
+
+    <div class="page-heading">
+        <h1>Edit Your Profile</h1>
+
+        <p>
+            Update your academic information, technical skills,
+            career interests and preferred job locations.
+            Your existing selections will remain saved unless you change them.
+        </p>
+    </div>
+
+    <div class="form-card">
+
+        {% if error %}
+            <div class="alert alert-error">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="{{ url_for('edit_profile') }}">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="section">
+
+                <h2 class="section-title">Personal Information</h2>
+
+                <div class="form-grid">
+
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            value="{{ student.name }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            value="{{ student.email }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department</label>
+                        <input
+                            type="text"
+                            id="department"
+                            name="department"
+                            value="{{ student.department or '' }}"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cgpa">Current CGPA</label>
+                        <input
+                            type="number"
+                            id="cgpa"
+                            name="cgpa"
+                            min="0"
+                            max="10"
+                            step="0.01"
+                            value="{{ student.cgpa }}"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="graduation_year">Graduation Year</label>
+                        <input
+                            type="number"
+                            id="graduation_year"
+                            name="graduation_year"
+                            min="2020"
+                            max="2100"
+                            value="{{ student.graduation_year or '' }}"
+                        >
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- TECHNICAL SKILLS -->
+
+            <div class="section">
+
+                <h2 class="section-title">My Technical Skills</h2>
+
+                <p class="section-description">
+                    Your previously saved skills are automatically selected.
+                    Select or deselect the skills you want to update.
+                </p>
+
+                <div class="selection-box">
+                    <div class="checkbox-grid">
+
+                        {% for skill in skills %}
+
+                            <label class="checkbox-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="skills"
+                                    value="{{ skill[0] }}"
+                                    {% if skill[0]|string in selected_skills %}
+                                        checked
+                                    {% endif %}
+                                >
+
+                                <span>{{ skill[1] }}</span>
+
+                            </label>
+
+                        {% else %}
+
+                            <p>No technical skills available.</p>
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- CAREER INTERESTS -->
+
+            <div class="section">
+
+                <h2 class="section-title">Interested Job Roles</h2>
+
+                <p class="section-description">
+                    Choose the roles you want to pursue.
+                    Your selected roles help the system identify relevant opportunities.
+                </p>
+
+                <div class="selection-box">
+                    <div class="checkbox-grid">
+
+                        {% for role in roles %}
+
+                            <label class="checkbox-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="roles"
+                                    value="{{ role[0] }}"
+                                    {% if role[0]|string in selected_roles %}
+                                        checked
+                                    {% endif %}
+                                >
+
+                                <span>{{ role[1] }}</span>
+
+                            </label>
+
+                        {% else %}
+
+                            <p>No job roles available.</p>
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- PREFERRED LOCATIONS -->
+
+            <div class="section">
+
+                <h2 class="section-title">Preferred Job Locations</h2>
+
+                <p class="section-description">
+                    Select multiple cities or regions where you would
+                    prefer to work. You can change these preferences anytime.
+                </p>
+
+                <div class="location-note">
+                    Your selected locations receive the highest priority
+                    in job recommendations. Other South Indian locations
+                    are considered next, followed by the rest of India
+                    and international opportunities.
+                </div>
+
+                <div class="selection-box">
+                    <div class="location-group">
+
+                        {% for location in location_options %}
+
+                            <label class="location-option">
+
+                                <input
+                                    type="checkbox"
+                                    name="locations"
+                                    value="{{ location }}"
+                                    {% if location in selected_locations %}
+                                        checked
+                                    {% endif %}
+                                >
+
+                                <span>{{ location }}</span>
+
+                            </label>
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- ACTIONS -->
+
+            <div class="form-actions">
+
+                <button type="submit" class="btn btn-primary">
+                    Save Changes
+                </button>
+
+                <a href="{{ url_for('profile') }}" class="btn btn-outline">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+    </div>
+</main>
+
+<footer class="footer">
+    SmartPlacements | Student Placement Management System
+</footer>
+
+</body>
+</html>

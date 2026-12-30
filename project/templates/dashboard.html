@@ -1,0 +1,1192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | SmartPlacements</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.dashboard-page {
+            margin: 0;
+            background: #f5f7f4;
+            color: #29372f;
+            font-family: Arial, sans-serif;
+        }
+
+        .portal-header {
+            min-height: 70px;
+            padding: 0 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            border-bottom: 1px solid #e1e7e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .portal-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #263c30;
+            text-decoration: none;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            display: grid;
+            place-items: center;
+            background: #315b48;
+            color: white;
+            font-size: 13px;
+        }
+
+        .brand-highlight {
+            color: #47745d;
+        }
+
+        .portal-brand small {
+            display: block;
+            margin-top: 3px;
+            color: #849087;
+            font-size: 9px;
+            letter-spacing: 1px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            font-size: 13px;
+        }
+
+        .header-user {
+            font-weight: 700;
+        }
+
+        .header-logout {
+            color: #65736a;
+            text-decoration: none;
+        }
+
+        .portal-layout {
+            display: grid;
+            grid-template-columns: 225px minmax(0, 1fr);
+            min-height: calc(100vh - 70px);
+        }
+
+        .sidebar {
+            background: #fff;
+            border-right: 1px solid #e2e8e1;
+            padding: 28px 15px;
+        }
+
+        .sidebar-heading {
+            padding: 0 12px;
+            margin-bottom: 12px;
+            color: #879188;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            margin-bottom: 5px;
+            color: #647168;
+            text-decoration: none;
+            font-size: 13px;
+            border-radius: 3px;
+        }
+
+        .sidebar-link:hover,
+        .sidebar-link.active {
+            background: #edf3ee;
+            color: #315b48;
+        }
+
+        .sidebar-icon {
+            width: 18px;
+            text-align: center;
+        }
+
+        .sidebar-bottom {
+            margin-top: 35px;
+        }
+
+        .sidebar-footer {
+            margin-top: 35px;
+            padding: 18px 12px;
+            border-top: 1px solid #e6ebe5;
+            color: #849087;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+        .sidebar-footer strong {
+            display: block;
+            color: #344c3d;
+            font-size: 12px;
+        }
+
+        .portal-main {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 34px clamp(20px, 4vw, 55px);
+        }
+
+        .welcome-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: 28px 30px;
+            margin-bottom: 30px;
+            background: #fff;
+            border: 1px solid #e1e7e0;
+            border-left: 4px solid #315b48;
+        }
+
+        .welcome-label {
+            color: #78867c;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .welcome-banner h1 {
+            margin: 10px 0 7px;
+            font-size: 26px;
+        }
+
+        .welcome-banner p {
+            margin: 0;
+            color: #748077;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .welcome-decoration {
+            width: 65px;
+            height: 65px;
+            display: grid;
+            place-items: center;
+            background: #edf3ee;
+            border: 1px solid #dfe9e0;
+            color: #315b48;
+            font-weight: 700;
+        }
+
+        .dashboard-section {
+            margin-bottom: 36px;
+            scroll-margin-top: 90px;
+        }
+
+        .section-heading-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+        }
+
+        .section-heading-row h2 {
+            margin: 0 0 5px;
+            font-size: 20px;
+        }
+
+        .section-subtitle {
+            margin: 0;
+            color: #7b867e;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .stat-card {
+            min-height: 120px;
+            padding: 18px;
+            background: #fff;
+            border: 1px solid #e1e7e0;
+            border-radius: 4px;
+        }
+
+        .stat-caption {
+            color: #7b867e;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: .7px;
+        }
+
+        .stat-number {
+            margin-top: 13px;
+            color: #2c4436;
+            font-size: 29px;
+            font-weight: 700;
+        }
+
+        .stat-label {
+            margin-top: 3px;
+            color: #7b867e;
+            font-size: 11px;
+        }
+
+        .profile-card,
+        .info-card {
+            padding: 19px;
+            background: #fff;
+            border: 1px solid #e1e7e0;
+            border-radius: 4px;
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .profile-item {
+            min-width: 0;
+            padding: 13px;
+            background: #f8faf7;
+            border: 1px solid #e8ede7;
+        }
+
+        .profile-label {
+            display: block;
+            margin-bottom: 6px;
+            color: #849087;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .profile-value {
+            display: block;
+            color: #344238;
+            font-size: 13px;
+            font-weight: 650;
+            overflow-wrap: anywhere;
+        }
+
+        .profile-preferences {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-top: 14px;
+        }
+
+        .info-card h3 {
+            margin: 0 0 13px;
+            font-size: 14px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .tag {
+            padding: 6px 9px;
+            background: #eff4ef;
+            border: 1px solid #dfe8df;
+            border-radius: 3px;
+            color: #405b49;
+            font-size: 11px;
+        }
+
+        .muted {
+            color: #7b867e;
+            font-size: 12px;
+        }
+
+        .opportunity-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .opportunity-search {
+            width: min(460px, 100%);
+        }
+
+        .opportunity-search input {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 13px;
+            border: 1px solid #dce4dc;
+            background: #fff;
+            font-size: 12px;
+        }
+
+        .results-label {
+            color: #758178;
+            font-size: 11px;
+        }
+
+        .opportunity-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+            border-bottom: 1px solid #dce4dc;
+            margin-bottom: 22px;
+        }
+
+        .opportunity-tab {
+            padding: 12px 13px;
+            border: 0;
+            border-bottom: 2px solid transparent;
+            background: transparent;
+            color: #68756c;
+            font-size: 11px;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        .opportunity-tab span {
+            margin-left: 4px;
+            color: #7d887f;
+        }
+
+        .opportunity-tab.active {
+            color: #315b48;
+            border-bottom-color: #315b48;
+        }
+
+        .opportunity-panel {
+            display: none;
+        }
+
+        .opportunity-panel.active {
+            display: block;
+        }
+
+        .panel-heading {
+            margin-bottom: 15px;
+        }
+
+        .panel-heading h3 {
+            margin: 0 0 5px;
+            font-size: 16px;
+        }
+
+        .panel-heading p {
+            margin: 0;
+            color: #7b867e;
+            font-size: 12px;
+        }
+
+        .job-list {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+        .empty-card {
+            padding: 30px;
+            background: #fff;
+            border: 1px solid #e1e7e0;
+            text-align: center;
+        }
+
+        .empty-card h3 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .empty-card p {
+            color: #78847b;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .pagination {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 24px;
+        }
+
+        .pagination button {
+            padding: 9px 14px;
+            background: #fff;
+            border: 1px solid #dce4dc;
+            color: #315b48;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .pagination button:disabled {
+            opacity: .4;
+            cursor: not-allowed;
+        }
+
+        #pageInfo {
+            color: #748077;
+            font-size: 11px;
+        }
+
+        .portal-footer {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px 0;
+            border-top: 1px solid #e1e7e0;
+            color: #7b867e;
+            font-size: 11px;
+        }
+
+        .portal-footer strong {
+            color: #405b49;
+        }
+
+        @media (max-width: 1050px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .profile-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .portal-layout {
+                display: block;
+            }
+
+            .sidebar {
+                min-height: auto;
+                padding: 15px;
+            }
+
+            .sidebar-footer,
+            .sidebar-bottom {
+                display: none;
+            }
+
+            .portal-main {
+                padding: 24px 5%;
+            }
+
+            .profile-preferences {
+                grid-template-columns: 1fr;
+            }
+
+            .opportunity-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .opportunity-search {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .profile-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .welcome-decoration {
+                display: none;
+            }
+
+            .welcome-banner h1 {
+                font-size: 21px;
+            }
+
+            .section-heading-row {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page">
+
+<header class="portal-header">
+
+    <a href="{{ url_for('dashboard') }}" class="portal-brand">
+        <span class="brand-icon">SP</span>
+        <span>
+            Smart<span class="brand-highlight">Placements</span>
+            <small>STUDENT PLACEMENT PORTAL</small>
+        </span>
+    </a>
+
+    <div class="header-right">
+        <span class="header-user">{{ student[1] }}</span>
+        <a href="{{ url_for('logout') }}" class="header-logout">
+            Sign out
+        </a>
+    </div>
+
+</header>
+
+
+<div class="portal-layout">
+
+    <aside class="sidebar">
+
+        <div class="sidebar-heading">WORKSPACE</div>
+
+        <nav>
+            <a href="#overview" class="sidebar-link active">
+                <span class="sidebar-icon">▦</span>
+                Overview
+            </a>
+
+            <a href="#opportunities" class="sidebar-link">
+                <span class="sidebar-icon">⌕</span>
+                Opportunities
+            </a>
+
+            <a href="{{ url_for('profile') }}" class="sidebar-link">
+                <span class="sidebar-icon">♙</span>
+                My Profile
+            </a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="sidebar-heading">ACCOUNT</div>
+            <a href="{{ url_for('logout') }}" class="sidebar-link">
+                <span class="sidebar-icon">↪</span>
+                Sign Out
+            </a>
+        </div>
+
+        <div class="sidebar-footer">
+            <strong>SmartPlacements</strong>
+            Career & Placement Portal
+        </div>
+
+    </aside>
+
+
+    <main class="portal-main">
+
+        <section class="welcome-banner">
+            <div>
+                <span class="welcome-label">STUDENT WORKSPACE</span>
+
+                <h1>Welcome back, {{ student[1] }}</h1>
+
+                <p>
+                    Explore placement opportunities based on your academic
+                    profile, skills, career interests and preferred locations.
+                </p>
+            </div>
+
+            <div class="welcome-decoration">SP</div>
+        </section>
+
+
+        <!-- PLACEMENT OVERVIEW -->
+
+        <section class="dashboard-section" id="overview">
+
+            <div class="section-heading-row">
+                <div>
+                    <h2>Placement Overview</h2>
+                    <p class="section-subtitle">
+                        Summary of opportunities classified using your profile.
+                    </p>
+                </div>
+            </div>
+
+            <div class="stat-grid">
+
+                <div class="stat-card">
+                    <div class="stat-caption">POTENTIAL MATCHES</div>
+                    <div class="stat-number">
+                        {{ job_counts.recommended + job_counts.partial }}
+                    </div>
+                    <div class="stat-label">
+                        Recommended opportunities
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-caption">REVIEW REQUIRED</div>
+                    <div class="stat-number">
+                        {{ job_counts.review }}
+                    </div>
+                    <div class="stat-label">
+                        Need further verification
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-caption">OTHER OPPORTUNITIES</div>
+                    <div class="stat-number">
+                        {{ job_counts.other }}
+                    </div>
+                    <div class="stat-label">
+                        Additional job listings
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-caption">TOTAL LISTINGS</div>
+                    <div class="stat-number">
+                        {{ matched_jobs|length }}
+                    </div>
+                    <div class="stat-label">
+                        Jobs in the database
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STUDENT PROFILE -->
+
+        <section class="dashboard-section">
+
+            <div class="section-heading-row">
+                <div>
+                    <h2>Student Profile</h2>
+                    <p class="section-subtitle">
+                        Your academic details and career preferences.
+                    </p>
+                </div>
+
+                <a href="{{ url_for('profile') }}" class="btn btn-outline">
+                    View Full Profile →
+                </a>
+            </div>
+
+            <div class="profile-card">
+
+                <div class="profile-grid">
+
+                    <div class="profile-item">
+                        <span class="profile-label">STUDENT ID</span>
+                        <span class="profile-value">{{ student[0] }}</span>
+                    </div>
+
+                    <div class="profile-item">
+                        <span class="profile-label">FULL NAME</span>
+                        <span class="profile-value">{{ student[1] }}</span>
+                    </div>
+
+                    <div class="profile-item">
+                        <span class="profile-label">EMAIL ADDRESS</span>
+                        <span class="profile-value">{{ student[2] }}</span>
+                    </div>
+
+                    <div class="profile-item">
+                        <span class="profile-label">DEPARTMENT</span>
+                        <span class="profile-value">
+                            {{ student[3] or "Not specified" }}
+                        </span>
+                    </div>
+
+                    <div class="profile-item">
+                        <span class="profile-label">CURRENT CGPA</span>
+                        <span class="profile-value">
+                            {{ student[4] if student[4] is not none else "Not specified" }}
+                        </span>
+                    </div>
+
+                    <div class="profile-item">
+                        <span class="profile-label">GRADUATION YEAR</span>
+                        <span class="profile-value">
+                            {{ student[5] or "Not specified" }}
+                        </span>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="profile-preferences">
+
+                <!-- TECHNICAL SKILLS: DISPLAY SKILL NAMES -->
+
+                <div class="info-card">
+                    <h3>Technical Skills</h3>
+
+                    {% if skills %}
+                        <div class="tags">
+                            {% for skill in skills %}
+                                <span class="tag">{{ skill[1] }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="muted">No skills added yet.</p>
+                    {% endif %}
+                </div>
+
+
+                <!-- CAREER INTERESTS: DISPLAY ROLE NAMES -->
+
+                <div class="info-card">
+                    <h3>Career Interests</h3>
+
+                    {% if roles %}
+                        <div class="tags">
+                            {% for role in roles %}
+                                <span class="tag">{{ role[1] }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="muted">No interested roles selected.</p>
+                    {% endif %}
+                </div>
+
+
+                <!-- PREFERRED LOCATIONS -->
+
+                <div class="info-card">
+                    <h3>Preferred Locations</h3>
+
+                    {% if preferred_locations %}
+                        <div class="tags">
+                            {% for location in preferred_locations %}
+                                <span class="tag">{{ location }}</span>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <p class="muted">
+                            No preferred locations selected.
+                            South India opportunities are prioritized by default.
+                        </p>
+                    {% endif %}
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PLACEMENT OPPORTUNITIES -->
+
+        <section class="dashboard-section" id="opportunities">
+
+            <div class="section-heading-row">
+                <div>
+                    <h2>Placement Opportunities</h2>
+                    <p class="section-subtitle">
+                        Jobs are displayed according to your location preferences
+                        and matching results.
+                    </p>
+                </div>
+            </div>
+
+
+            <div class="opportunity-toolbar">
+
+                <div class="opportunity-search">
+                    <input
+                        type="text"
+                        id="jobSearch"
+                        placeholder="Search job title, company or location..."
+                    >
+                </div>
+
+                <span class="results-label" id="resultsLabel"></span>
+
+            </div>
+
+
+            <div class="opportunity-tabs">
+
+                <button type="button"
+                        class="opportunity-tab active"
+                        data-panel="recommendedPanel">
+                    Recommended
+                    <span>{{ job_counts.recommended + job_counts.partial }}</span>
+                </button>
+
+                <button type="button"
+                        class="opportunity-tab"
+                        data-panel="reviewPanel">
+                    Review Required
+                    <span>{{ job_counts.review }}</span>
+                </button>
+
+                <button type="button"
+                        class="opportunity-tab"
+                        data-panel="otherPanel">
+                    Other Opportunities
+                    <span>{{ job_counts.other }}</span>
+                </button>
+
+                <button type="button"
+                        class="opportunity-tab"
+                        data-panel="unavailablePanel">
+                    Requirements Unavailable
+                    <span>{{ job_counts.unavailable }}</span>
+                </button>
+
+                <button type="button"
+                        class="opportunity-tab"
+                        data-panel="noRolesPanel">
+                    No Selected Roles
+                    <span>{{ job_counts.no_roles }}</span>
+                </button>
+
+                <button type="button"
+                        class="opportunity-tab"
+                        data-panel="notEligiblePanel">
+                    Not Eligible
+                    <span>{{ job_counts.not_eligible }}</span>
+                </button>
+
+            </div>
+
+
+            <!-- RECOMMENDED -->
+
+            <div class="opportunity-panel active" id="recommendedPanel">
+
+                <div class="panel-heading">
+                    <h3>Recommended Opportunities</h3>
+                    <p>
+                        Jobs matching your selected roles and available profile information.
+                    </p>
+                </div>
+
+                <div class="job-list">
+
+                    {% for job in job_groups.recommended %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+
+                    {% for job in job_groups.partial %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+
+                </div>
+
+                {% if not job_groups.recommended and not job_groups.partial %}
+                    <div class="empty-card">
+                        <h3>No confirmed matches available</h3>
+                        <p>
+                            No confirmed matching opportunities were identified.
+                            Update your skills or career interests to improve matching.
+                        </p>
+                        <a href="{{ url_for('edit_profile') }}" class="btn btn-outline">
+                            Update My Profile
+                        </a>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- REVIEW REQUIRED -->
+
+            <div class="opportunity-panel" id="reviewPanel">
+
+                <div class="panel-heading">
+                    <h3>Jobs Requiring Review</h3>
+                    <p>
+                        Some eligibility information needs manual verification.
+                    </p>
+                </div>
+
+                <div class="job-list">
+                    {% for job in job_groups.review %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if not job_groups.review %}
+                    <div class="empty-card">
+                        <h3>No jobs requiring review</h3>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- OTHER OPPORTUNITIES -->
+
+            <div class="opportunity-panel" id="otherPanel">
+
+                <div class="panel-heading">
+                    <h3>Other Opportunities</h3>
+                    <p>
+                        Additional listings outside your selected role matches.
+                    </p>
+                </div>
+
+                <div class="job-list">
+                    {% for job in job_groups.other %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if not job_groups.other %}
+                    <div class="empty-card">
+                        <h3>No additional opportunities available</h3>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- REQUIREMENTS UNAVAILABLE -->
+
+            <div class="opportunity-panel" id="unavailablePanel">
+
+                <div class="panel-heading">
+                    <h3>Requirements Unavailable</h3>
+                    <p>
+                        The employer's job requirements could not be extracted
+                        or verified by the system.
+                    </p>
+                </div>
+
+                <div class="job-list">
+                    {% for job in job_groups.unavailable %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if not job_groups.unavailable %}
+                    <div class="empty-card">
+                        <h3>No jobs in this category</h3>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- NO SELECTED ROLES -->
+
+            <div class="opportunity-panel" id="noRolesPanel">
+
+                <div class="panel-heading">
+                    <h3>No Selected Roles</h3>
+                    <p>
+                        These jobs have not been classified against
+                        your selected career interests.
+                    </p>
+                </div>
+
+                <div class="job-list">
+                    {% for job in job_groups.no_roles %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if not job_groups.no_roles %}
+                    <div class="empty-card">
+                        <h3>No jobs in this category</h3>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <!-- NOT ELIGIBLE -->
+
+            <div class="opportunity-panel" id="notEligiblePanel">
+
+                <div class="panel-heading">
+                    <h3>Not Eligible</h3>
+                    <p>
+                        Jobs where a known eligibility requirement is not satisfied.
+                    </p>
+                </div>
+
+                <div class="job-list">
+                    {% for job in job_groups.not_eligible %}
+                        {% include "job_card.html" %}
+                    {% endfor %}
+                </div>
+
+                {% if not job_groups.not_eligible %}
+                    <div class="empty-card">
+                        <h3>No jobs in this category</h3>
+                    </div>
+                {% endif %}
+
+            </div>
+
+
+            <div class="pagination" id="pagination">
+
+                <button type="button" id="previousPage">
+                    ← Previous
+                </button>
+
+                <span id="pageInfo"></span>
+
+                <button type="button" id="nextPage">
+                    Next →
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <footer class="portal-footer">
+            <strong>SmartPlacements</strong>
+            <span>Student Placement Management System</span>
+            <span>© 2026 All Rights Reserved</span>
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script>
+    const jobsPerPage = 8;
+
+    let currentPage = 1;
+    let activePanel = "recommendedPanel";
+    let visibleJobs = [];
+
+    const searchInput = document.getElementById("jobSearch");
+
+    function getActivePanel() {
+        return document.getElementById(activePanel);
+    }
+
+    function filterActiveJobs() {
+        const panel = getActivePanel();
+
+        const search = searchInput.value.toLowerCase().trim();
+
+        const allJobs = Array.from(
+            panel.querySelectorAll(".job-card")
+        );
+
+        visibleJobs = allJobs.filter(job => {
+            return (job.dataset.search || "")
+                .toLowerCase()
+                .includes(search);
+        });
+
+        currentPage = 1;
+        showPage();
+    }
+
+    function showPage() {
+        const panel = getActivePanel();
+
+        const allJobs = Array.from(
+            panel.querySelectorAll(".job-card")
+        );
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(visibleJobs.length / jobsPerPage)
+        );
+
+        currentPage = Math.min(currentPage, totalPages);
+
+        allJobs.forEach(job => {
+            job.style.display = "none";
+        });
+
+        const start = (currentPage - 1) * jobsPerPage;
+        const end = start + jobsPerPage;
+
+        visibleJobs.slice(start, end).forEach(job => {
+            job.style.display = "";
+        });
+
+        document.getElementById("pageInfo").textContent =
+            "Page " + currentPage + " of " + totalPages;
+
+        document.getElementById("previousPage").disabled =
+            currentPage === 1;
+
+        document.getElementById("nextPage").disabled =
+            currentPage === totalPages || visibleJobs.length === 0;
+
+        document.getElementById("pagination").style.display =
+            visibleJobs.length > 0 ? "flex" : "none";
+
+        document.getElementById("resultsLabel").textContent =
+            visibleJobs.length + " jobs found";
+    }
+
+    function switchPanel(button) {
+        document.querySelectorAll(".opportunity-tab").forEach(tab => {
+            tab.classList.remove("active");
+        });
+
+        document.querySelectorAll(".opportunity-panel").forEach(panel => {
+            panel.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        activePanel = button.dataset.panel;
+
+        getActivePanel().classList.add("active");
+
+        filterActiveJobs();
+    }
+
+    function changePage(direction) {
+        currentPage += direction;
+        showPage();
+    }
+
+    document.querySelectorAll(".opportunity-tab").forEach(button => {
+        button.addEventListener("click", function () {
+            switchPanel(this);
+        });
+    });
+
+    searchInput.addEventListener("input", filterActiveJobs);
+
+    document.getElementById("previousPage").addEventListener(
+        "click",
+        function () {
+            changePage(-1);
+        }
+    );
+
+    document.getElementById("nextPage").addEventListener(
+        "click",
+        function () {
+            changePage(1);
+        }
+    );
+
+    filterActiveJobs();
+</script>
+
+</body>
+</html>
